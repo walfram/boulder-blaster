@@ -5,6 +5,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -217,21 +218,21 @@ public final class StBoulders extends BaseAppState {
 	}
 
 	public void findTargets(Ray ray, CollisionResults results) {
-		// filter out instanced meshes, check only "real" boulders
-		List<Spatial> boulders = scene.getChildren().stream().filter(spatial -> {
-			return spatial.getControl(CtBoulderHealth.class) != null;
-		}).collect(Collectors.toList());
-
-		boulders.forEach(boulder -> boulder.collideWith(ray, results));
+		boulders().forEach(boulder -> boulder.collideWith(ray, results));
 	}
 
 	public int boulderQuantity() {
-		return scene.getQuantity() - 1;
+		return (int) boulders().count();
 	}
 
 	public List<Spatial> objectsNear(Vector3f location, float range) {
-		return scene.getChildren().stream().filter(spatial -> spatial.getControl(CtBoulderHealth.class) != null).filter(
-				spatial -> spatial.getLocalTranslation().distance(location) <= range).collect(Collectors.toList());
+		return boulders().filter(spatial -> spatial.getLocalTranslation().distance(location) <= range).collect(
+				Collectors.toList());
+	}
+
+	// the scene also holds one instanced geometry per boulder size, those are not boulders
+	private Stream<Spatial> boulders() {
+		return scene.getChildren().stream().filter(spatial -> spatial.getControl(CtBoulderHealth.class) != null);
 	}
 
 }
