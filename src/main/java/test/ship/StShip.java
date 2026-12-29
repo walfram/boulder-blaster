@@ -45,7 +45,7 @@ final class StShip extends BaseAppState {
 
 	@Override
 	protected void initialize(Application app) {
-		ship = new NdSpeederD(app.getAssetManager());
+		ship = new NdSpeederD(app.getAssetManager(), true);
 		scene.attachChild(ship);
 
 		ship.setLocalTranslation(5, 10, 15);
@@ -92,7 +92,7 @@ final class StShip extends BaseAppState {
 	void fireMissile() {
 		logger.debug("fireMissile called");
 		// ship.getControl(CtShipMissiles.class).
-		Node missile = new NdMissile(getApplication().getAssetManager());
+		Node missile = new NdMissile(getApplication().getAssetManager(), true);
 
 		Vector3f translation = ship.getLocalTranslation().add(new Vector3f(0, -1, 0));
 		missile.setLocalTranslation(translation);

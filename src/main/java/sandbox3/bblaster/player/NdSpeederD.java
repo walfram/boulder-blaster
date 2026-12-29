@@ -9,7 +9,7 @@ import jme3utilities.debug.PointVisualizer;
 
 public final class NdSpeederD extends Node {
 
-	public NdSpeederD(AssetManager assetManager) {
+	public NdSpeederD(AssetManager assetManager, boolean showMarkers) {
 		super("ship");
 
 		Spatial hull = assetManager.loadModel("models/spacekit2/craft_speederD.obj");
@@ -52,6 +52,9 @@ public final class NdSpeederD extends Node {
 		missileLeft.setLocalTranslation(7, 1, -2.5f);
 		attachChild(missileLeft);
 		addControl(new CtShipMissiles(missileLeft));
+
+		// the markers also define the spawn points above, so they stay attached when hidden
+		descendantMatches(PointVisualizer.class).forEach(marker -> marker.setEnabled(showMarkers));
 	}
 
 }

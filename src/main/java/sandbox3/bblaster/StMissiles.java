@@ -28,7 +28,10 @@ public final class StMissiles extends BaseAppState {
 	private final Node missiles = new Node("missiles");
 	private final Node fx = new Node("missile-fx");
 
-	public StMissiles(Node rootNode) {
+	private final boolean showMarkers;
+
+	public StMissiles(Node rootNode, boolean showMarkers) {
+		this.showMarkers = showMarkers;
 		rootNode.attachChild(missiles);
 		rootNode.attachChild(fx);
 	}
@@ -52,7 +55,7 @@ public final class StMissiles extends BaseAppState {
 
 	public void spawnMissiles(List<Transform> transforms) {
 		for (Transform t : transforms) {
-			Node missile = new NdMissile(getApplication().getAssetManager());
+			Node missile = new NdMissile(getApplication().getAssetManager(), showMarkers);
 			missile.setLocalTransform(t);
 			missiles.attachChild(missile);
 

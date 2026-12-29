@@ -18,7 +18,7 @@ import jme3utilities.mesh.Prism;
 
 public final class NdMissile extends Node {
 
-	public NdMissile(AssetManager assetManager) {
+	public NdMissile(AssetManager assetManager, boolean showMarkers) {
 		super("missile");
 
 		Material material = new MtlLighting(assetManager, ColorRGBA.Gray);
@@ -60,6 +60,7 @@ public final class NdMissile extends Node {
 
 		PointVisualizer emissionLoc = new PointVisualizer(assetManager, 10, ColorRGBA.Blue, null);
 		emissionLoc.setLocalTranslation(0, 0, -4f);
+		emissionLoc.setEnabled(showMarkers);
 		attachChild(emissionLoc);
 
 		ParticleEmitter emission = new PeMissileEmission(assetManager);

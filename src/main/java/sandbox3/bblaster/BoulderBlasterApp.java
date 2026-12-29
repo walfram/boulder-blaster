@@ -19,10 +19,16 @@ import jme3utilities.debug.AxesVisualizer;
 
 public class BoulderBlasterApp extends SimpleApplication {
 
+	private final boolean debug;
+
+	public BoulderBlasterApp(boolean debug) {
+		this.debug = debug;
+	}
+
 	public static void main(String[] args) {
 		boolean debug = Arrays.asList(args).contains("--debug");
 
-		BoulderBlasterApp app = new BoulderBlasterApp();
+		BoulderBlasterApp app = new BoulderBlasterApp(debug);
 
 		AppSettings settings = new AppSettings(true);
 		// Heart's PointVisualizer shader does not compile on the default ANGLE renderer
@@ -60,11 +66,13 @@ public class BoulderBlasterApp extends SimpleApplication {
 
 		viewPort.setBackgroundColor(ColorRGBA.DarkGray);
 
-		AxesVisualizer axesVisualizer = new AxesVisualizer(assetManager, 250f, 2f);
-		rootNode.addControl(axesVisualizer);
-		axesVisualizer.setEnabled(true);
+		if (debug) {
+			AxesVisualizer axesVisualizer = new AxesVisualizer(assetManager, 250f, 2f);
+			rootNode.addControl(axesVisualizer);
+			axesVisualizer.setEnabled(true);
 
-		rootNode.attachChild(new NdDebugGrid(assetManager, 20, 20, 500, ColorRGBA.Gray));
+			rootNode.attachChild(new NdDebugGrid(assetManager, 20, 20, 500, ColorRGBA.Gray));
+		}
 
 		rootNode.addLight(new AmbientLight(ColorRGBA.White));
 		rootNode.addLight(new DirectionalLight(Vector3f.UNIT_XYZ.negate(), ColorRGBA.White));
@@ -79,7 +87,7 @@ public class BoulderBlasterApp extends SimpleApplication {
 		stateManager.attach(new StExplosion(rootNode));
 		stateManager.attach(new StBoulders(rootNode));
 
-		stateManager.attach(new StMissiles(rootNode));
+		stateManager.attach(new StMissiles(rootNode, debug));
 		stateManager.attach(new StBlasters(rootNode));
 
 		stateManager.attach(new StTargetting());
@@ -91,7 +99,7 @@ public class BoulderBlasterApp extends SimpleApplication {
 		stateManager.attach(new StCamera());
 		stateManager.attach(new StControls());
 
-		stateManager.attach(new StPlayer(rootNode));
+		stateManager.attach(new StPlayer(rootNode, debug));
 	}
 
 }

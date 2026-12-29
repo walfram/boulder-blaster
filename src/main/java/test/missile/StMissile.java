@@ -48,7 +48,7 @@ final class StMissile extends BaseAppState {
 
 	@Override
 	protected void initialize(Application app) {
-		missile = new NdMissile(app.getAssetManager());
+		missile = new NdMissile(app.getAssetManager(), true);
 		flame = (ParticleEmitter) missile.getChild("engine");
 		trail = new PeMissileTrail(app.getAssetManager());
 		trail.addControl(new CtMissileTrail(missile));

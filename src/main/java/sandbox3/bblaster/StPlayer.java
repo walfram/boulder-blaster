@@ -38,6 +38,8 @@ public final class StPlayer extends BaseAppState {
 
 	private final Node fx = new Node("player-fx");
 
+	private final boolean showMarkers;
+
 	// TODO move to CtShipWeapons
 	private final Cooldown cooldownBlasters = new Cooldown(1f / 8.33f);
 	private final Cooldown cooldownMissiles = new Cooldown(0.33f);
@@ -47,14 +49,15 @@ public final class StPlayer extends BaseAppState {
 	private Node emissionFx;
 	private Node blastersFx;
 
-	public StPlayer(Node rootNode) {
+	public StPlayer(Node rootNode, boolean showMarkers) {
+		this.showMarkers = showMarkers;
 		rootNode.attachChild(player);
 		rootNode.attachChild(fx);
 	}
 
 	@Override
 	protected void initialize(Application app) {
-		ship = new NdSpeederD(app.getAssetManager());
+		ship = new NdSpeederD(app.getAssetManager(), showMarkers);
 		player.attachChild(ship);
 
 		// BoundsVisualizer boundsVisualizer = new BoundsVisualizer(app.getAssetManager());
