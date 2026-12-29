@@ -20,6 +20,8 @@ public class ShipTest extends SimpleApplication {
 		ShipTest app = new ShipTest();
 
 		AppSettings settings = new AppSettings(true);
+		// the shader for the ship's shaped markers does not compile on the default ANGLE renderer
+		settings.setRenderer(AppSettings.LWJGL_OPENGL32);
 		settings.setResolution(1600, 800);
 
 		app.setSettings(settings);
