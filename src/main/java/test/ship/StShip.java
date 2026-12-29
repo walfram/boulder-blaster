@@ -25,6 +25,7 @@ import sandbox3.bblaster.weapons.CtMissileTrail;
 import sandbox3.bblaster.weapons.CtProjectileMove;
 import sandbox3.bblaster.weapons.CtProjectileTimeout;
 import sandbox3.bblaster.weapons.NdMissile;
+import sandbox3.bblaster.weapons.PeMissileTrail;
 
 final class StShip extends BaseAppState {
 
@@ -101,9 +102,12 @@ final class StShip extends BaseAppState {
 
 		missile.addControl(new CtMissileGuidance(target));
 
-		// TODO use one method for engine start and launch, or delay engine start
-		missile.getControl(CtMissileTrail.class).setEnabled(true);
-		missile.getControl(CtMissileEngine.class).setEnabled(true);
+		missile.addControl(new CtMissileEngine(Settings.missileSpeed));
+		missile.addControl(new CtProjectileTimeout(15f, Spatial::removeFromParent));
+
+		Spatial trail = new PeMissileTrail(getApplication().getAssetManager());
+		trail.addControl(new CtMissileTrail(missile));
+		scene.attachChild(trail);
 
 		// missile.addControl(chaseCamera);
 	}
