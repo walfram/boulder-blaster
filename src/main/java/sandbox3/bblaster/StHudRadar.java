@@ -1,5 +1,6 @@
 package sandbox3.bblaster;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import org.slf4j.Logger;
@@ -19,7 +20,6 @@ import com.jme3.renderer.ViewPort;
 import com.jme3.scene.Geometry;
 import com.jme3.scene.Node;
 import com.jme3.scene.Spatial;
-import com.jme3.scene.shape.Line;
 import com.jme3.scene.shape.Quad;
 import com.jme3.texture.FrameBuffer;
 import com.jme3.texture.Image;
@@ -27,8 +27,8 @@ import com.jme3.texture.Texture;
 import com.jme3.texture.Texture2D;
 
 import common.debug.NdDebugGrid;
-import common.material.MtlUnshaded;
 import jme3utilities.debug.PointVisualizer;
+import sandbox3.bblaster.misc.NdRadarBlip;
 
 public final class StHudRadar extends BaseAppState {
 
@@ -40,6 +40,8 @@ public final class StHudRadar extends BaseAppState {
 
 	private final Node gridWrap = new Node("grid-wrap");
 	private final Node objectsWrap = new Node("objects-wrap");
+
+	private final List<NdRadarBlip> blips = new ArrayList<>();
 
 	private float distanceScale;
 
@@ -109,38 +111,37 @@ public final class StHudRadar extends BaseAppState {
 		Vector3f location = getApplication().getCamera().getLocation().clone();
 		Quaternion rotation = getApplication().getCamera().getRotation().clone();
 
-		objectsWrap.detachAllChildren();
-
 		List<Spatial> objectsNear = getState(StBoulders.class).objectsNear(location, RADAR_RANGE);
 
 		// float ratio = 140f / RADAR_RANGE;
 
-		Node player = new Node("player");
-		player.setLocalTranslation(location);
-		player.setLocalRotation(rotation);
+		showBlips(objectsNear.size());
 
-		for (Spatial s : objectsNear) {
+		for (int i = 0; i < objectsNear.size(); i++) {
 			// https://hub.jmonkeyengine.org/t/radar-math-i-suck-at-this/29618/7
 			// again, thanks to pspeed
-			Vector3f localPos = s.getLocalTranslation().subtract(location);
+			Vector3f localPos = objectsNear.get(i).getLocalTranslation().subtract(location);
 			Vector3f v = rotation.inverse().mult(localPos);
 
 			v.multLocal(distanceScale);
 
-			ColorRGBA color = v.y > 0 ? ColorRGBA.Red : ColorRGBA.Yellow;
-
-			PointVisualizer o = new PointVisualizer(getApplication().getAssetManager(), 5, color, null);
-			o.setLocalTranslation(v);
-			objectsWrap.attachChild(o);
-
-			Vector3f end = new Vector3f(v.x, 0, v.z);
-			Geometry line = new Geometry("line", new Line(v, end));
-			line.setMaterial(new MtlUnshaded(getApplication().getAssetManager(), color));
-			objectsWrap.attachChild(line);
+			blips.get(i).moveTo(v);
 		}
 
 		scene.updateLogicalState(tpf);
 		scene.updateGeometricState();
+	}
+
+	// blips are expensive to create, so they are kept and reused
+	private void showBlips(int quantity) {
+		while (blips.size() < quantity)
+			blips.add(new NdRadarBlip(getApplication().getAssetManager()));
+
+		while (objectsWrap.getQuantity() > quantity)
+			objectsWrap.detachChildAt(objectsWrap.getQuantity() - 1);
+
+		while (objectsWrap.getQuantity() < quantity)
+			objectsWrap.attachChild(blips.get(objectsWrap.getQuantity()));
 	}
 
 	@Override
