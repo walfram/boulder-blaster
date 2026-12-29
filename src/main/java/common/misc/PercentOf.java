@@ -12,8 +12,13 @@ public final class PercentOf {
 		this.value = value;
 	}
 
+	/** 0 at the minimum and 1 at the maximum. Values outside the range give less than 0 or more than 1. */
 	public float value() {
-		return Math.abs(value - min) / (max - min);
+		// an empty range has no parts to measure
+		if (min == max)
+			return 0f;
+
+		return (value - min) / (max - min);
 	}
 	
 }
