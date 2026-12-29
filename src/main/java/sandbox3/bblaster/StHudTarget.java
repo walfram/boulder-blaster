@@ -69,6 +69,15 @@ public final class StHudTarget extends BaseAppState {
 
 				targetId.setText(getState(StTargetting.class).targetId());
 
+				if (getState(StTargetting.class).currentTarget() == null) {
+					targetHealth.setProgressPercent(0);
+					targetHealth.setMessage("-");
+					targetSpeed.setText("-");
+					targetDistance.setText("-");
+					screenCoords.setText("-");
+					return;
+				}
+
 				targetHealth.setProgressPercent(getState(StTargetting.class).healthPercent());
 				targetHealth.setMessage(
 						String.format(
