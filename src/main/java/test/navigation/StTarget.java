@@ -7,7 +7,7 @@ import com.jme3.scene.Geometry;
 import com.jme3.scene.Node;
 import com.jme3.scene.shape.Box;
 
-import jme3.common.material.MtlShowNormals;
+import common.material.MtlShowNormals;
 
 final class StTarget extends BaseAppState {
 

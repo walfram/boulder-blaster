@@ -12,8 +12,8 @@ import com.jme3.scene.Mesh;
 import com.jme3.scene.shape.Cylinder;
 import com.jme3.system.AppSettings;
 
-import jme3.common.debug.NdDebugGrid;
-import jme3.common.material.MtlShowNormals;
+import common.debug.NdDebugGrid;
+import common.material.MtlShowNormals;
 import jme3utilities.SimpleControl;
 import jme3utilities.debug.AxesVisualizer;
 

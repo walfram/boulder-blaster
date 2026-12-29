@@ -17,11 +17,11 @@ import com.jme3.scene.Mesh;
 import com.jme3.scene.Node;
 import com.jme3.scene.instancing.InstancedNode;
 
-import jme3.common.material.MtlLighting;
-import jme3.common.mesh.FlatShaded;
-import jme3.common.noise.FastNoiseLite;
-import jme3.common.noise.FastNoiseLite.CellularReturnType;
-import jme3.common.noise.FastNoiseLite.NoiseType;
+import common.material.MtlLighting;
+import common.mesh.FlatShaded;
+import common.noise.FastNoiseLite;
+import common.noise.FastNoiseLite.CellularReturnType;
+import common.noise.FastNoiseLite.NoiseType;
 import jme3utilities.debug.BoundsVisualizer;
 import jme3utilities.math.noise.Generator;
 import jme3utilities.mesh.Octasphere;

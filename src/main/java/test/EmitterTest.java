@@ -15,7 +15,7 @@ import com.simsilica.lemur.input.FunctionId;
 import com.simsilica.lemur.input.InputMapper;
 import com.simsilica.lemur.input.InputState;
 
-import jme3.common.debug.NdDebugGrid;
+import common.debug.NdDebugGrid;
 import jme3utilities.debug.AxesVisualizer;
 import sandbox3.bblaster.StSky;
 

@@ -12,7 +12,7 @@ import com.simsilica.lemur.ProgressBar;
 import com.simsilica.lemur.component.SpringGridLayout;
 import com.simsilica.lemur.style.ElementId;
 
-import jme3.common.vector.FormattedVector3f;
+import common.vector.FormattedVector3f;
 import jme3utilities.SimpleControl;
 
 public final class StHud extends BaseAppState {

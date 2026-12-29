@@ -17,8 +17,8 @@ import com.simsilica.lemur.input.FunctionId;
 import com.simsilica.lemur.input.InputMapper;
 import com.simsilica.lemur.input.InputState;
 
-import jme3.common.debug.NdDebugGrid;
-import jme3.common.material.MtlUnshaded;
+import common.debug.NdDebugGrid;
+import common.material.MtlUnshaded;
 import jme3utilities.debug.AxesVisualizer;
 
 public class LaserTest extends SimpleApplication {

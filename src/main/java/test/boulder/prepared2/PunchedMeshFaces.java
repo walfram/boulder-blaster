@@ -15,7 +15,7 @@ import com.jme3.scene.VertexBuffer.Type;
 import com.jme3.scene.mesh.IndexBuffer;
 import com.jme3.util.BufferUtils;
 
-import jme3.common.noise.FastNoiseLite;
+import common.noise.FastNoiseLite;
 import jme3utilities.math.noise.Generator;
 
 final class PunchedMeshFaces {

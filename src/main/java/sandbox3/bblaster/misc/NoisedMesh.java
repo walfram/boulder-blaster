@@ -7,7 +7,7 @@ import com.jme3.scene.Mesh;
 import com.jme3.scene.VertexBuffer.Type;
 import com.jme3.util.BufferUtils;
 
-import jme3.common.noise.FastNoiseLite;
+import common.noise.FastNoiseLite;
 
 public final class NoisedMesh {
 

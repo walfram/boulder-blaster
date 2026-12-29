@@ -17,7 +17,7 @@ import com.simsilica.lemur.focus.FocusNavigationState;
 import com.simsilica.lemur.input.FunctionId;
 import com.simsilica.lemur.input.InputMapper;
 
-import jme3.common.material.MtlUnshaded;
+import common.material.MtlUnshaded;
 import sandbox3.bblaster.misc.Cooldown;
 import sandbox3.bblaster.weapons.NdProjectile;
 

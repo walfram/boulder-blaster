@@ -10,11 +10,11 @@ import com.jme3.scene.Geometry;
 import com.jme3.scene.Mesh;
 import com.jme3.scene.Node;
 
-import jme3.common.material.MtlLighting;
-import jme3.common.mesh.FlatShaded;
-import jme3.common.noise.FastNoiseLite;
-import jme3.common.noise.FastNoiseLite.FractalType;
-import jme3.common.noise.FastNoiseLite.NoiseType;
+import common.material.MtlLighting;
+import common.mesh.FlatShaded;
+import common.noise.FastNoiseLite;
+import common.noise.FastNoiseLite.FractalType;
+import common.noise.FastNoiseLite.NoiseType;
 import jme3utilities.math.noise.Generator;
 import jme3utilities.mesh.Octasphere;
 import sandbox3.bblaster.misc.NoisedMesh;

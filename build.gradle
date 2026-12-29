@@ -4,20 +4,12 @@ plugins {
 
 repositories {
 	mavenCentral()
-	maven {
-		url = 'https://jitpack.io'
-		content {
-			includeGroupByRegex 'com\\.github\\..*'
-		}
-	}
-	flatDir {
-		dirs 'lib'
-	}
 }
 
 dependencies {
 	implementation libs.guava
 	implementation libs.logback.classic
+	implementation libs.jackson.databind
 
 	implementation libs.heart
 	implementation libs.sio2
@@ -35,9 +27,6 @@ dependencies {
 	implementation libs.jme.terrain
 	implementation libs.jme.plugins
 	implementation libs.jme.testdata
-
-	implementation libs.jme3.addons
-	implementation libs.minimap
 }
 
 application {

@@ -13,7 +13,7 @@ import com.jme3.scene.Geometry;
 import com.jme3.scene.Node;
 import com.jme3.scene.Spatial;
 
-import jme3.common.material.MtlShowNormals;
+import common.material.MtlShowNormals;
 import jme3utilities.mesh.Octahedron;
 import sandbox3.bblaster.Settings;
 import sandbox3.bblaster.player.CtShipBlasterFx;

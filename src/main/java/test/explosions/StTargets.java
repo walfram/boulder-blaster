@@ -12,7 +12,7 @@ import com.jme3.scene.Geometry;
 import com.jme3.scene.Mesh;
 import com.jme3.scene.Node;
 
-import jme3.common.material.MtlLighting;
+import common.material.MtlLighting;
 import jme3utilities.math.noise.Generator;
 import jme3utilities.mesh.Octasphere;
 

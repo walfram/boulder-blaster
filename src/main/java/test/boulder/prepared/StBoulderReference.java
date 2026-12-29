@@ -7,8 +7,8 @@ import com.jme3.scene.Geometry;
 import com.jme3.scene.Mesh;
 import com.jme3.scene.Node;
 
-import jme3.common.material.MtlLighting;
-import jme3.common.mesh.FlatShaded;
+import common.material.MtlLighting;
+import common.mesh.FlatShaded;
 import jme3utilities.mesh.Octasphere;
 
 final class StBoulderReference extends BaseAppState {

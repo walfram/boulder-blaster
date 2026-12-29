@@ -15,7 +15,7 @@ import com.jme3.scene.shape.Box;
 import com.simsilica.lemur.event.DefaultMouseListener;
 import com.simsilica.lemur.event.MouseEventControl;
 
-import jme3.common.material.MtlLighting;
+import common.material.MtlLighting;
 import jme3utilities.SimpleControl;
 import jme3utilities.debug.BoundsVisualizer;
 import jme3utilities.math.MyVector3f;

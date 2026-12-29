@@ -5,7 +5,7 @@ import com.jme3.effect.ParticleEmitter;
 import com.jme3.effect.ParticleMesh.Type;
 import com.jme3.math.ColorRGBA;
 
-import jme3.common.material.MtlParticle;
+import common.material.MtlParticle;
 
 public final class PeMissileTrail extends ParticleEmitter {
 

@@ -13,7 +13,7 @@ import com.simsilica.lemur.event.MouseAppState;
 import com.simsilica.lemur.event.PickState;
 import com.simsilica.lemur.style.BaseStyles;
 
-import jme3.common.debug.NdDebugGrid;
+import common.debug.NdDebugGrid;
 import jme3utilities.MyCamera;
 import jme3utilities.debug.AxesVisualizer;
 

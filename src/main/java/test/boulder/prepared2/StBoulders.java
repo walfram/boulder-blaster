@@ -26,8 +26,8 @@ import com.jme3.scene.VertexBuffer.Type;
 import com.jme3.scene.mesh.IndexBuffer;
 import com.jme3.util.BufferUtils;
 
-import jme3.common.material.MtlLighting;
-import jme3.common.mesh.FlatShaded;
+import common.material.MtlLighting;
+import common.mesh.FlatShaded;
 import jme3utilities.debug.PointVisualizer;
 import jme3utilities.mesh.Octasphere;
 

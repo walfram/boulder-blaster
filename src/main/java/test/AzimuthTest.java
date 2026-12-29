@@ -15,8 +15,8 @@ import com.simsilica.lemur.GuiGlobals;
 import com.simsilica.lemur.Label;
 import com.simsilica.lemur.style.BaseStyles;
 
-import jme3.common.debug.NdDebugGrid;
-import jme3.common.material.MtlUnshaded;
+import common.debug.NdDebugGrid;
+import common.material.MtlUnshaded;
 import jme3utilities.SimpleControl;
 import jme3utilities.debug.AxesVisualizer;
 import jme3utilities.math.MyVector3f;

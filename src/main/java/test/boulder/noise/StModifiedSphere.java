@@ -11,11 +11,11 @@ import com.jme3.scene.Mesh;
 import com.jme3.scene.Node;
 import com.simsilica.event.EventBus;
 
-import jme3.common.material.MtlLighting;
-import jme3.common.mesh.FlatShaded;
-import jme3.common.noise.FastNoiseLite;
-import jme3.common.noise.NoiseEvents;
-import jme3.common.noise.NoiseSettings;
+import common.material.MtlLighting;
+import common.mesh.FlatShaded;
+import common.noise.FastNoiseLite;
+import common.noise.NoiseEvents;
+import common.noise.NoiseSettings;
 import jme3utilities.mesh.Octasphere;
 import sandbox3.bblaster.misc.NoisedMesh;
 

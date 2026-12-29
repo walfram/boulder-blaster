@@ -9,8 +9,8 @@ import com.jme3.scene.Geometry;
 import com.jme3.scene.shape.Box;
 import com.jme3.system.AppSettings;
 
-import jme3.common.debug.NdDebugGrid;
-import jme3.common.material.MtlUnshaded;
+import common.debug.NdDebugGrid;
+import common.material.MtlUnshaded;
 import jme3utilities.debug.AxesVisualizer;
 
 public class TransparencyTest extends SimpleApplication {

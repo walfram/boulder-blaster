@@ -6,7 +6,7 @@ import com.jme3.math.ColorRGBA;
 import com.jme3.scene.Geometry;
 import com.jme3.scene.Node;
 
-import jme3.common.material.MtlLighting;
+import common.material.MtlLighting;
 import jme3utilities.mesh.Octasphere;
 
 final class StReference extends BaseAppState {

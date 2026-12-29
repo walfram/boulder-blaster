@@ -26,8 +26,8 @@ import com.jme3.texture.Image;
 import com.jme3.texture.Texture;
 import com.jme3.texture.Texture2D;
 
-import jme3.common.debug.NdDebugGrid;
-import jme3.common.material.MtlUnshaded;
+import common.debug.NdDebugGrid;
+import common.material.MtlUnshaded;
 import jme3utilities.debug.PointVisualizer;
 
 public final class StHudRadar extends BaseAppState {
@@ -77,8 +77,8 @@ public final class StHudRadar extends BaseAppState {
 
 		minimap.setMaterial(new Material(app.getAssetManager(), "matdefs/radar/Radar.j3md"));
 		minimap.getMaterial().setTexture("ColorMap", offTex);
-		minimap.getMaterial().setTexture("Mask", app.getAssetManager().loadTexture("Textures/MiniMap/circle-mask.png"));
-		minimap.getMaterial().setTexture("Overlay", app.getAssetManager().loadTexture("Textures/MiniMap/circle-overlay.png"));
+		minimap.getMaterial().setTexture("Mask", app.getAssetManager().loadTexture("textures/radar/circle-mask.png"));
+		minimap.getMaterial().setTexture("Overlay", app.getAssetManager().loadTexture("textures/radar/circle-overlay.png"));
 
 		// minimap.setQueueBucket(Bucket.Transparent);
 		minimap.getMaterial().getAdditionalRenderState().setBlendMode(BlendMode.Alpha);

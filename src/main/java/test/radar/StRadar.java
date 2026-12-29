@@ -17,8 +17,8 @@ import com.jme3.scene.Node;
 import com.jme3.scene.Spatial;
 import com.jme3.scene.shape.Line;
 
-import jme3.common.debug.NdDebugGrid;
-import jme3.common.material.MtlUnshaded;
+import common.debug.NdDebugGrid;
+import common.material.MtlUnshaded;
 import jme3utilities.debug.PointVisualizer;
 
 final class StRadar extends BaseAppState {

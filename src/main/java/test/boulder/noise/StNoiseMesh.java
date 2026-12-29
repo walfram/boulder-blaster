@@ -21,7 +21,7 @@ import com.jme3.scene.VertexBuffer.Type;
 import com.jme3.texture.Texture;
 import com.jme3.util.BufferUtils;
 
-import jme3.common.material.MtlLighting;
+import common.material.MtlLighting;
 import jme3utilities.math.noise.Perlin2;
 
 final class StNoiseMesh extends BaseAppState {

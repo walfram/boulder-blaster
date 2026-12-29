@@ -9,8 +9,8 @@ import com.jme3.system.AppSettings;
 import com.simsilica.lemur.GuiGlobals;
 import com.simsilica.lemur.style.BaseStyles;
 
-import jme3.common.debug.NdDebugGrid;
-import jme3.common.noise.NoiseUiState;
+import common.debug.NdDebugGrid;
+import common.noise.NoiseUiState;
 import jme3utilities.MyCamera;
 import jme3utilities.debug.AxesVisualizer;
 import sandbox3.bblaster.StLights;

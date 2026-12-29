@@ -10,7 +10,7 @@ import com.simsilica.lemur.geom.DMesh;
 import com.simsilica.lemur.geom.Deformations;
 import com.simsilica.lemur.geom.Deformations.Cylindrical;
 
-import jme3.common.material.MtlLighting;
+import common.material.MtlLighting;
 import jme3utilities.mesh.Octasphere;
 
 final class StBoulder extends BaseAppState {

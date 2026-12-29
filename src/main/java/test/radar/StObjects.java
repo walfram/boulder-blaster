@@ -18,8 +18,8 @@ import com.jme3.scene.Mesh;
 import com.jme3.scene.Node;
 import com.jme3.scene.Spatial;
 
-import jme3.common.material.MtlLighting;
-import jme3.common.mesh.FlatShaded;
+import common.material.MtlLighting;
+import common.mesh.FlatShaded;
 import jme3utilities.math.noise.Generator;
 import jme3utilities.mesh.Octasphere;
 

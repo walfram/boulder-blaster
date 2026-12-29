@@ -7,7 +7,7 @@ import com.jme3.effect.shapes.EmitterSphereShape;
 import com.jme3.math.ColorRGBA;
 import com.jme3.math.Vector3f;
 
-import jme3.common.material.MtlParticle;
+import common.material.MtlParticle;
 
 public final class PeExplosionFlash extends ParticleEmitter {
 

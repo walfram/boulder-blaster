@@ -10,8 +10,8 @@ import com.jme3.scene.Node;
 import com.jme3.scene.shape.Box;
 import com.jme3.scene.shape.Cylinder;
 
-import jme3.common.material.MtlLighting;
-import jme3.common.mesh.FlatShaded;
+import common.material.MtlLighting;
+import common.mesh.FlatShaded;
 import jme3utilities.debug.PointVisualizer;
 import jme3utilities.mesh.Cone;
 import jme3utilities.mesh.Prism;
