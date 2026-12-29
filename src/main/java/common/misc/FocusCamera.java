@@ -1,7 +1,6 @@
 package common.misc;
 
-import com.google.common.primitives.Floats;
-import com.jme3.bounding.BoundingBox;
+import com.jme3.bounding.BoundingSphere;
 import com.jme3.bounding.BoundingVolume;
 import com.jme3.math.FastMath;
 import com.jme3.math.Vector3f;
@@ -22,21 +21,24 @@ public final class FocusCamera {
 	// https://stackoverflow.com/questions/2866350/move-camera-to-fit-3d-scene
 	public void focusOn(Spatial target) {
 		BoundingVolume worldBound = target.getWorldBound();
+		Vector3f center = worldBound.getCenter();
 
-		// the bound can also be a sphere, merging gives a box around any kind
-		BoundingBox bound = (BoundingBox) new BoundingBox(worldBound.getCenter(), 0, 0, 0).merge(worldBound);
+		// the bound can be a box or a sphere, merging gives a sphere around either
+		float radius = ((BoundingSphere) new BoundingSphere(0, center).merge(worldBound)).getRadius();
 
-		float s = Floats.max(bound.getXExtent(), bound.getYExtent(), bound.getZExtent());
-		float a = MyCamera.fovY(camera);
+		// the sphere has to fit in the narrower direction of the view
+		float tanY = FastMath.tan(MyCamera.fovY(camera) / 2f);
+		float tanX = tanY * camera.getWidth() / camera.getHeight();
+		float halfAngle = FastMath.atan(Math.min(tanX, tanY));
 
-		float distance = (s / 1.75f) / (FastMath.tan(a / 2f));
+		float distance = radius / FastMath.sin(halfAngle);
 
 		Vector3f offset = camera.getDirection().negate().mult(distance);
 
-		Vector3f location = target.getWorldTranslation().add(offset);
+		Vector3f location = center.add(offset);
 
 		camera.setLocation(location);
-		camera.lookAt(target.getWorldTranslation(), Vector3f.UNIT_Y);
+		camera.lookAt(center, Vector3f.UNIT_Y);
 	}
 
 }
