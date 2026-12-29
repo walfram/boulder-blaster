@@ -1,0 +1,20 @@
+MaterialDef Radar {
+
+    MaterialParameters {
+        Texture2D ColorMap
+        Texture2D Mask
+        Texture2D Overlay
+    }
+
+    Technique {
+        VertexShader GLSL300 GLSL150 GLSL100:   matdefs/radar/Radar.vert
+        FragmentShader GLSL300 GLSL150 GLSL100: matdefs/radar/Radar.frag
+
+        WorldParameters {
+            WorldViewProjectionMatrix
+            ViewProjectionMatrix
+            ViewMatrix
+        }
+    }
+
+}

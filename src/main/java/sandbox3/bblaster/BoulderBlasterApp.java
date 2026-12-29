@@ -25,6 +25,8 @@ public class BoulderBlasterApp extends SimpleApplication {
 		BoulderBlasterApp app = new BoulderBlasterApp();
 
 		AppSettings settings = new AppSettings(true);
+		// Heart's PointVisualizer shader does not compile on the default ANGLE renderer
+		settings.setRenderer(AppSettings.LWJGL_OPENGL32);
 
 		if (debug) {
 			settings.setResolution(1600, 800);

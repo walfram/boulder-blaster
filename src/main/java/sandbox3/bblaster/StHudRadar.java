@@ -75,7 +75,7 @@ public final class StHudRadar extends BaseAppState {
 
 		Geometry minimap = new Geometry("MiniMap", new Quad(radarWidth, radarHeight));
 
-		minimap.setMaterial(new Material(app.getAssetManager(), "MatDefs/MiniMap/MiniMap.j3md"));
+		minimap.setMaterial(new Material(app.getAssetManager(), "matdefs/radar/Radar.j3md"));
 		minimap.getMaterial().setTexture("ColorMap", offTex);
 		minimap.getMaterial().setTexture("Mask", app.getAssetManager().loadTexture("Textures/MiniMap/circle-mask.png"));
 		minimap.getMaterial().setTexture("Overlay", app.getAssetManager().loadTexture("Textures/MiniMap/circle-overlay.png"));
