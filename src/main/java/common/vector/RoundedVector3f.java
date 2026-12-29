@@ -16,6 +16,7 @@ public final class RoundedVector3f {
 		Vector3f value = new Vector3f(source).mult(precision);
 
 		value.x = Math.round(value.x);
+		value.y = Math.round(value.y);
 		value.z = Math.round(value.z);
 		value.divideLocal(precision);
 
