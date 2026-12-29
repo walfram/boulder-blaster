@@ -57,6 +57,10 @@ public final class StCollision extends BaseAppState {
 			for (int i = o + 1; i < collidables.size(); i++) {
 				Spatial inner = collidables.get(i);
 
+				// either one may have been destroyed by an earlier pair in this frame
+				if (isUnregistered(outer) || isUnregistered(inner))
+					continue;
+
 				if (!outer.getWorldBound().intersects(inner.getWorldBound()))
 					continue;
 
@@ -66,16 +70,12 @@ public final class StCollision extends BaseAppState {
 				outer.collideWith(inner.getWorldBound().clone(), results);
 				CollisionResult collision = results.getClosestCollision();
 
-				if (inner.getControl(CtUnregister.class) == null)
-					inner.getControl(CtCollision.class).collideWith(outer, collision);
-
-				if (outer.getControl(CtUnregister.class) == null)
-					outer.getControl(CtCollision.class).collideWith(inner, collision);
+				inner.getControl(CtCollision.class).collideWith(outer, collision);
+				outer.getControl(CtCollision.class).collideWith(inner, collision);
 			}
 		}
 
-		List<Spatial> toUnregister = collidables.stream().filter(s -> s.getControl(CtUnregister.class) != null).collect(
-				Collectors.toList());
+		List<Spatial> toUnregister = collidables.stream().filter(this::isUnregistered).collect(Collectors.toList());
 
 		toUnregister.forEach(s -> s.removeControl(CtUnregister.class));
 		collidables.removeAll(toUnregister);
@@ -88,10 +88,12 @@ public final class StCollision extends BaseAppState {
 
 	public void unregister(Spatial spatial) {
 		// collidables.remove(spatial);
-		boolean alreadyMarked = spatial.getControl(CtUnregister.class) != null;
-
-		if (!alreadyMarked)
+		if (!isUnregistered(spatial))
 			spatial.addControl(new CtUnregister());
+	}
+
+	private boolean isUnregistered(Spatial spatial) {
+		return spatial.getControl(CtUnregister.class) != null;
 	}
 
 }
