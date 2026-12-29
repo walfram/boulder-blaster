@@ -1,21 +1,73 @@
-#### simple "shoot 'em up" jmonkeyengine project
+# Boulder Blaster
 
-use `gradle run` to launch game
+A simple 3D space "shoot 'em up" in the style of Asteroids, built with
+[jMonkeyEngine](https://jmonkeyengine.org/).
 
-use `gradle run --args='--debug'` to run in debug mode (currently very limited)
+This is work in progress :) There is no score, no sound, and nothing can damage your ship yet.
 
-use `left-click + mouse move` to steer ship
+## Run
 
-use `W` to accelerate, `S` to decelerate
+You need Java 25 or newer. Gradle comes with the project through the wrapper.
 
-use `A` to rotate counter-clockwise, `D` to rotate clockwise
+```
+./gradlew run
+```
 
-use `right-click` to fire gun
+On Windows, use `.\gradlew run`. A settings dialog opens first, where you choose the resolution.
 
-use `space` to launch missile
+To skip the dialog and show debug markers, axes and a grid:
 
-use `T` to target boulder under cursor or under crosshair
+```
+./gradlew run --args='--debug'
+```
 
-requires java 25 or newer
+## Controls
 
-this is work in progress :)
+| Input | Action |
+|---|---|
+| Hold left-click + move mouse | Steer |
+| `W` / `S` | Speed up / slow down |
+| `A` / `D` | Roll counter-clockwise / clockwise |
+| Right-click | Fire blasters |
+| `Space` | Launch missile |
+| `T` | Target the boulder under the cursor, or under the crosshair |
+
+## Gameplay
+
+- Destroyed boulders split into two smaller ones, until they reach the smallest size.
+- Bigger boulders take more damage. Boulders also damage each other when they collide.
+- Missiles do much more damage than blasters, and home in on the current target.
+- The HUD shows your thrust and position, details of the target, and a 3D radar.
+
+## Development
+
+```
+./gradlew build
+```
+
+This compiles the game and runs the unit tests, which need no window. Use `./gradlew test` to run only the tests.
+
+| Path | Contents |
+|---|---|
+| `src/main/java/sandbox3/bblaster` | The game. The entry point is `BoulderBlasterApp` |
+| `src/main/java/common` | Shared helpers |
+| `src/main/java/test` | Runnable demos and experiments, not unit tests |
+| `src/test/java` | Unit tests |
+| `src/main/resources` | Models, textures and shaders |
+
+Library versions are in `gradle/libs.versions.toml`.
+
+## License
+
+The project's own code is under the [BSD 3-Clause License](LICENSE). These bundled files come from others:
+
+| Files | Source | License |
+|---|---|---|
+| `common/noise/FastNoiseLite.java` | [FastNoiseLite](https://github.com/Auburn/FastNoise) by Jordan Peck and contributors | MIT, in the file header |
+| `textures/radar` | jme-minimap by James Khan | BSD 3-Clause, in [license.txt](src/main/resources/textures/radar/license.txt) |
+| `models/spacekit2` | [Space Kit](https://kenney.nl/assets/space-kit) by [Kenney](https://kenney.nl) | CC0 |
+
+The origin of the other textures (`sky`, `crosshair`, `proto`, `shockwave.png` and `uvtest.jpg`) is not recorded, so
+don't assume that the BSD license covers them.
+
+Libraries downloaded by Gradle keep their own licenses.
