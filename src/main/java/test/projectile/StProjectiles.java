@@ -11,6 +11,7 @@ import com.jme3.math.ColorRGBA;
 import com.jme3.math.Vector3f;
 import com.jme3.scene.Mesh;
 import com.jme3.scene.Node;
+import com.jme3.scene.Spatial;
 import com.jme3.scene.shape.Box;
 import com.simsilica.lemur.GuiGlobals;
 import com.simsilica.lemur.focus.FocusNavigationState;
@@ -62,7 +63,7 @@ final class StProjectiles extends BaseAppState {
 
 		logger.debug("spawning projectile");
 
-		Node projectile = new NdProjectile(getApplication().getAssetManager(), mesh, material);
+		Node projectile = new NdProjectile(getApplication().getAssetManager(), mesh, material, Spatial::removeFromParent);
 
 		projectile.setLocalTranslation(new Vector3f());
 		projectile.getLocalRotation().lookAt(getApplication().getCamera().getDirection(), Vector3f.UNIT_Y);

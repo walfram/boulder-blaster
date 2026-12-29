@@ -10,6 +10,7 @@ import com.jme3.math.Transform;
 import com.jme3.math.Vector3f;
 import com.jme3.scene.Mesh;
 import com.jme3.scene.Node;
+import com.jme3.scene.Spatial;
 import com.jme3.scene.shape.Box;
 
 import common.material.MtlUnshaded;
@@ -55,7 +56,8 @@ public final class StBlasters extends BaseAppState {
 			// Spatial projectile = new Geometry("projectile", projectileMesh);
 			// projectile.setMaterial(projectileMaterial);
 
-			Node projectile = new NdProjectile(getApplication().getAssetManager(), projectileMesh, projectileMaterial);
+			Node projectile = new NdProjectile(getApplication().getAssetManager(), projectileMesh, projectileMaterial,
+					this::removeProjectile);
 
 			// TODO temporary
 			Vector3f direction = getState(StHudCrosshair.class).direction();
@@ -80,14 +82,18 @@ public final class StBlasters extends BaseAppState {
 			// });
 
 			projectile.addControl(new CtCollision((other, collision) -> {
-				projectile.removeFromParent();
-				getState(StCollision.class).unregister(projectile);
+				removeProjectile(projectile);
 				getState(StExplosion.class).projectileExplosion(projectile.getLocalTranslation());
 			}));
 			getState(StCollision.class).register(projectile);
 
 			projectiles.attachChild(projectile);
 		}
+	}
+
+	private void removeProjectile(Spatial projectile) {
+		projectile.removeFromParent();
+		getState(StCollision.class).unregister(projectile);
 	}
 
 }

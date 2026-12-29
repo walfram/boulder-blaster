@@ -1,5 +1,7 @@
 package sandbox3.bblaster.weapons;
 
+import java.util.function.Consumer;
+
 import com.jme3.asset.AssetManager;
 import com.jme3.bounding.BoundingSphere;
 import com.jme3.material.Material;
@@ -8,6 +10,7 @@ import com.jme3.math.Vector3f;
 import com.jme3.scene.Geometry;
 import com.jme3.scene.Mesh;
 import com.jme3.scene.Node;
+import com.jme3.scene.Spatial;
 
 import jme3utilities.debug.PointVisualizer;
 import sandbox3.bblaster.Settings;
@@ -18,7 +21,7 @@ public final class NdProjectile extends Node {
 	private final Geometry body;
 	private final Vector3f origin = new Vector3f();
 
-	public NdProjectile(AssetManager assetManager, Mesh mesh, Material material) {
+	public NdProjectile(AssetManager assetManager, Mesh mesh, Material material, Consumer<Spatial> onTimeout) {
 		super("projectile");
 
 		// float r = Floats.max(((BoundingBox) mesh.getBound()).getExtent(null).to/Array(null));
@@ -39,7 +42,7 @@ public final class NdProjectile extends Node {
 		// move
 		addControl(new CtProjectileMove(Settings.projectileSpeed));
 		addControl(new CtDamagePayload(Settings.projectileDamage));
-		addControl(new CtProjectileTimeout(3f, s -> s.removeFromParent()));
+		addControl(new CtProjectileTimeout(3f, onTimeout));
 	}
 
 	@Override
