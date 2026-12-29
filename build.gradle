@@ -17,14 +17,14 @@ plugins {
 repositories {
     mavenCentral()
     // google()
-    maven { url 'https://jitpack.io' }
+    maven { url = 'https://jitpack.io' }
     flatDir {
     	dirs 'lib'
     }
 }
 
 ext {
-	jmev = '3.4.0-stable'
+	jmev = '3.10.0-stable'
 }
 
 java {
@@ -37,23 +37,24 @@ dependencies {
     implementation 'com.google.guava:guava:28.2-jre'
 	implementation 'ch.qos.logback:logback-classic:1.2.3'
 
-    implementation 'com.github.stephengold:Heart:7.1.0'
+    implementation 'com.github.stephengold:Heart:9.3.0'
     
     implementation 'com.simsilica:sio2:1.6.0'
     
-    implementation 'org.codehaus.groovy:groovy-all:3.0.3'
+    implementation 'org.codehaus.groovy:groovy-all:3.0.25'
     implementation 'com.simsilica:lemur:1.15.0'
     implementation 'com.simsilica:lemur-proto:1.12.0'
     implementation 'com.simsilica:lemur-props:1.1.1'
     
     implementation "org.jmonkeyengine:jme3-core:$jmev"
     implementation "org.jmonkeyengine:jme3-desktop:$jmev"
+    implementation "org.jmonkeyengine:jme3-awt-dialogs:$jmev"
     implementation "org.jmonkeyengine:jme3-lwjgl3:$jmev"
     implementation "org.jmonkeyengine:jme3-effects:$jmev"
     implementation "org.jmonkeyengine:jme3-terrain:$jmev"
     implementation "org.jmonkeyengine:jme3-plugins:$jmev"
     
-    implementation "org.jmonkeyengine:jme3-testdata:$jmev"
+    implementation "org.jmonkeyengine:jme3-testdata:2026-10-31-3"
     
     //implementation 'com.github.Jeddic:particlemonkey:1.0.2'
     
@@ -67,7 +68,7 @@ dependencies {
 
 application {
     // Define the main class for the application.
-    mainClassName = 'sandbox3.bblaster.BoulderBlasterApp'
+    mainClass = 'sandbox3.bblaster.BoulderBlasterApp'
 }
 
 test {
