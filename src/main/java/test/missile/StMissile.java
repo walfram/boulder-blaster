@@ -5,7 +5,9 @@ import org.slf4j.LoggerFactory;
 
 import com.jme3.app.Application;
 import com.jme3.app.state.BaseAppState;
+import com.jme3.effect.ParticleEmitter;
 import com.jme3.scene.Node;
+import com.jme3.scene.Spatial;
 import com.simsilica.lemur.ActionButton;
 import com.simsilica.lemur.CallMethodAction;
 import com.simsilica.lemur.Container;
@@ -16,8 +18,12 @@ import com.simsilica.lemur.input.FunctionId;
 import com.simsilica.lemur.input.InputMapper;
 import com.simsilica.lemur.style.ElementId;
 
+import sandbox3.bblaster.Settings;
+import sandbox3.bblaster.weapons.CtMissileEngine;
 import sandbox3.bblaster.weapons.CtMissileTrail;
+import sandbox3.bblaster.weapons.CtProjectileTimeout;
 import sandbox3.bblaster.weapons.NdMissile;
+import sandbox3.bblaster.weapons.PeMissileTrail;
 import test.cmn.ScenePick;
 
 final class StMissile extends BaseAppState {
@@ -29,6 +35,12 @@ final class StMissile extends BaseAppState {
 	private final Node scene = new Node("scene");
 	private final Node gui = new Node("gui");
 
+	private final CtMissileEngine engine = new CtMissileEngine(Settings.missileSpeed);
+
+	private Node missile;
+	private ParticleEmitter flame;
+	private ParticleEmitter trail;
+
 	public StMissile(Node rootNode, Node guiNode) {
 		rootNode.attachChild(scene);
 		guiNode.attachChild(gui);
@@ -36,7 +48,10 @@ final class StMissile extends BaseAppState {
 
 	@Override
 	protected void initialize(Application app) {
-		Node missile = new NdMissile(app.getAssetManager());
+		missile = new NdMissile(app.getAssetManager());
+		flame = (ParticleEmitter) missile.getChild("engine");
+		trail = new PeMissileTrail(app.getAssetManager());
+		trail.addControl(new CtMissileTrail(missile));
 		scene.attachChild(missile);
 		logger.debug("missile bound = {}", missile.getWorldBound());
 		// missile.scale(2f);
@@ -55,11 +70,28 @@ final class StMissile extends BaseAppState {
 
 		Container container = new Container();
 		container.addChild(new Label("missile controls", new ElementId("window.title.label")));
-		container.addChild(new ActionButton(new CallMethodAction("toggle engine", missile.getControl(CtMissileTrail.class), "toggleEnabled")));
-		container.addChild(new ActionButton(new CallMethodAction("launch", missile.getControl(CtMissileTrail.class), "launch")));
+		container.addChild(new ActionButton(new CallMethodAction("toggle engine", this, "toggleEngine")));
+		container.addChild(new ActionButton(new CallMethodAction("launch", this, "launch")));
 		
 		gui.attachChild(container);
 		container.setLocalTranslation(1600 - container.getPreferredSize().x - 10, 800 - 10, 0);
+	}
+
+	void toggleEngine() {
+		engine.setEnabled(!engine.isEnabled());
+		flame.setParticlesPerSec(engine.isEnabled() ? 20 : 0);
+		trail.setParticlesPerSec(engine.isEnabled() ? 30 : 0);
+		logger.debug("engine enabled = {}", engine.isEnabled());
+	}
+
+	void launch() {
+		boolean launched = missile.getControl(CtMissileEngine.class) != null;
+		if (launched || !engine.isEnabled())
+			return;
+
+		missile.addControl(engine);
+		missile.addControl(new CtProjectileTimeout(15f, Spatial::removeFromParent));
+		scene.attachChild(trail);
 	}
 
 	@Override
