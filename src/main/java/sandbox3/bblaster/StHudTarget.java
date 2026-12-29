@@ -16,6 +16,7 @@ import com.simsilica.lemur.style.ElementId;
 
 import common.vector.FormattedVector3f;
 import jme3utilities.SimpleControl;
+import sandbox3.bblaster.misc.EdgeMarker;
 
 public final class StHudTarget extends BaseAppState {
 
@@ -114,35 +115,9 @@ public final class StHudTarget extends BaseAppState {
 		hud.attachChild(targetCursor);
 
 		Vector3f translation = getState(StTargetting.class).translation();
-		Vector3f v = getApplication().getCamera().getScreenCoordinates(translation);
-
-		int width = getApplication().getCamera().getWidth();
-		int height = getApplication().getCamera().getHeight();
-
-		v.subtractLocal(new Vector3f(72, 72, 0).mult(0.5f));
-		
-		if (v.x < 0)
-			v.x = 0f;
-		else if (v.x > (width - 72))
-			v.x = width - 72;
-
-		if (v.y < 0)
-			v.y = 0;
-		else if (v.y > (height - 72))
-			v.y = height - 72;
-
-		if (v.z >= 1) {
-			// TODO this is not quite correct, must refactor
-			float dx = Math.abs(v.x / width);
-			float dy = Math.abs(v.y / height);
-			if (dx > dy) {
-				v.x = 0f;
-			} else {
-				v.y = 0f;
-			}
-		}
-
-		targetCursor.setLocalTranslation(v);
+		Vector3f position = new EdgeMarker(getApplication().getCamera(), 72f).position(translation);
+		// in front of the panels
+		targetCursor.setLocalTranslation(position.setZ(1f));
 	}
 
 	@Override
