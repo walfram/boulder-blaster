@@ -16,6 +16,6 @@ use `space` to launch missile
 
 use `T` to target boulder under cursor or under crosshair
 
-tested with java 1.11
+requires java 25 or newer
 
 this is work in progress :)

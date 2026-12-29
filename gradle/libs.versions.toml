@@ -1,0 +1,33 @@
+[versions]
+groovy = "3.0.25"
+guava = "28.2-jre"
+heart = "9.3.0"
+jme = "3.10.0-stable"
+# test data is released separately from the engine
+jme-testdata = "2026-10-31-3"
+junit = "6.1.3"
+lemur = "1.15.0"
+lemur-props = "1.1.1"
+lemur-proto = "1.12.0"
+logback = "1.2.3"
+sio2 = "1.6.0"
+
+[libraries]
+jme-awt-dialogs = { module = "org.jmonkeyengine:jme3-awt-dialogs", version.ref = "jme" }
+jme-terrain = { module = "org.jmonkeyengine:jme3-terrain", version.ref = "jme" }
+jme3-addons = { module = "com.github.walfram:jme3-addons", version = "+" }
+minimap = { module = "com.github.jMonkeyEngine-archive:jme-minimap-jayfella-github", version = "master-SNAPSHOT" }
+groovy-all = { module = "org.codehaus.groovy:groovy-all", version.ref = "groovy" }
+guava = { module = "com.google.guava:guava", version.ref = "guava" }
+heart = { module = "com.github.stephengold:Heart", version.ref = "heart" }
+jme-core = { module = "org.jmonkeyengine:jme3-core", version.ref = "jme" }
+jme-desktop = { module = "org.jmonkeyengine:jme3-desktop", version.ref = "jme" }
+jme-effects = { module = "org.jmonkeyengine:jme3-effects", version.ref = "jme" }
+jme-lwjgl3 = { module = "org.jmonkeyengine:jme3-lwjgl3", version.ref = "jme" }
+jme-plugins = { module = "org.jmonkeyengine:jme3-plugins", version.ref = "jme" }
+jme-testdata = { module = "org.jmonkeyengine:jme3-testdata", version.ref = "jme-testdata" }
+lemur = { module = "com.simsilica:lemur", version.ref = "lemur" }
+lemur-props = { module = "com.simsilica:lemur-props", version.ref = "lemur-props" }
+lemur-proto = { module = "com.simsilica:lemur-proto", version.ref = "lemur-proto" }
+logback-classic = { module = "ch.qos.logback:logback-classic", version.ref = "logback" }
+sio2 = { module = "com.simsilica:sio2", version.ref = "sio2" }
