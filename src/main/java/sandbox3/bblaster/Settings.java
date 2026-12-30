@@ -8,6 +8,7 @@ public final class Settings {
 
 	public static final float projectileSpeed = 2500f;
 	public static final float projectileDamage = 5f;
+	public static final float projectileLifetime = 3f;
 
 	public static final float boulderMaxSpeed = 250f;
 	public static final float boulderMinSpeed = 100f;

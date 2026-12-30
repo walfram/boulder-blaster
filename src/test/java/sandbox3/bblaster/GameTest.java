@@ -16,13 +16,18 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestInstance;
 import org.junit.jupiter.api.TestInstance.Lifecycle;
 
+import com.jme3.math.Quaternion;
 import com.jme3.math.Transform;
+import com.jme3.math.Vector2f;
 import com.jme3.math.Vector3f;
 import com.jme3.scene.Node;
 import com.jme3.scene.Spatial;
+import com.jme3.scene.Spatial.CullHint;
 import com.simsilica.lemur.Label;
 
 import sandbox3.bblaster.boulders.CtBoulderHealth;
+import sandbox3.bblaster.boulders.CtBoulderMove;
+import sandbox3.bblaster.weapons.CtProjectileMove;
 
 /**
  * Plays short scenes with the game's systems working together. All tests share one game, because each game takes a lot of
@@ -121,6 +126,87 @@ final class GameTest {
 			assertEquals(4, dashes());
 			assertFalse(panelTexts().toString().contains("NaN"));
 		});
+	}
+
+	@Test
+	void shotAimedAtTheLeadReticleHitsTheMovingTarget() throws Exception {
+		game.play(() -> {
+			Spatial target = targetMovingSideways(2000);
+			game.state(StHudLead.class).update(0);
+			Spatial reticle = game.getGuiNode().getChild("hud-lead");
+			assertEquals(CullHint.Never, reticle.getLocalCullHint());
+
+			// what the crosshair does with the cursor on the reticle
+			Vector2f cursor = new Vector2f(reticle.getLocalTranslation().x, reticle.getLocalTranslation().y);
+			Vector3f near = game.getCamera().getWorldCoordinates(cursor, 0f);
+			Vector3f aim = game.getCamera().getWorldCoordinates(cursor, 1f).subtract(near).normalizeLocal();
+			Vector3f gun = game.state(StPlayer.class).blastersPosition();
+
+			assertTrue(closestApproach(gun, aim, target) < 5f);
+			assertTrue(closestApproach(gun, target.getLocalTranslation().subtract(gun).normalize(), target) > 50f);
+		});
+	}
+
+	@Test
+	void leadReticleIsHiddenWithoutReachableTarget() throws Exception {
+		game.play(() -> {
+			Spatial target = targetMovingSideways(2000);
+			Spatial reticle = game.getGuiNode().getChild("hud-lead");
+			Vector3f ahead = game.getCamera().getDirection();
+
+			target.setLocalTranslation(game.getCamera().getLocation().add(ahead.mult(9000)));
+			game.state(StHudLead.class).update(0);
+			assertEquals(CullHint.Always, reticle.getLocalCullHint());
+
+			target.setLocalTranslation(game.getCamera().getLocation().add(ahead.mult(-2000)));
+			game.state(StHudLead.class).update(0);
+			assertEquals(CullHint.Always, reticle.getLocalCullHint());
+
+			target.setLocalTranslation(game.getCamera().getLocation().add(ahead.mult(2000)));
+			game.state(StHudLead.class).update(0);
+			assertEquals(CullHint.Never, reticle.getLocalCullHint());
+
+			game.destroy(target);
+			game.state(StTargetting.class).update(0);
+			game.state(StHudLead.class).update(0);
+			assertEquals(CullHint.Always, reticle.getLocalCullHint());
+		});
+	}
+
+	private Spatial targetMovingSideways(float distance) {
+		// the first frames can throw the camera far away from the ship
+		StPlayer player = game.state(StPlayer.class);
+		game.getCamera().setRotation(player.rotataion());
+		game.getCamera().setLocation(player.position().add(player.rotataion().mult(new Vector3f(0, 15, -50))));
+
+		Spatial boulder = game.boulders().getFirst();
+		game.boulders().forEach(other -> other.setLocalTranslation(FAR_AWAY));
+		boulder.setLocalTranslation(game.getCamera().getLocation().add(game.getCamera().getDirection().mult(distance)));
+		boulder.setLocalRotation(new Quaternion().lookAt(game.getCamera().getLeft(), Vector3f.UNIT_Y));
+		game.getRootNode().updateGeometricState();
+		game.state(StTargetting.class).aquireTarget();
+		assertSame(boulder, game.state(StTargetting.class).currentTarget());
+		return boulder;
+	}
+
+	/** Steps the real movement of a shot and of the target, and returns how near their centers get. */
+	private float closestApproach(Vector3f gun, Vector3f aim, Spatial target) {
+		Node shot = new Node("shot");
+		shot.setLocalTranslation(gun);
+		shot.setLocalRotation(new Quaternion().lookAt(aim, Vector3f.UNIT_Y));
+		shot.addControl(new CtProjectileMove(Settings.projectileSpeed));
+
+		Node copy = new Node("target");
+		copy.setLocalTransform(target.getLocalTransform());
+		copy.addControl(new CtBoulderMove(size(target)));
+
+		float closest = Float.POSITIVE_INFINITY;
+		for (int i = 0; i < 3000; i++) {
+			shot.updateLogicalState(0.001f);
+			copy.updateLogicalState(0.001f);
+			closest = Math.min(closest, shot.getLocalTranslation().distance(copy.getLocalTranslation()));
+		}
+		return closest;
 	}
 
 	@Test

@@ -22,13 +22,15 @@ public final class CtBoulderMove extends SimpleControl {
 	protected void controlUpdate(float updateInterval) {
 		super.controlUpdate(updateInterval);
 
-		Vector3f velocity = spatial.getLocalRotation().mult(Vector3f.UNIT_Z).mult(updateInterval).mult(speed);
-		spatial.move(velocity);
-
+		spatial.move(velocity().mult(updateInterval));
 	}
 
 	public float speed() {
 		return speed;
+	}
+
+	public Vector3f velocity() {
+		return spatial.getLocalRotation().mult(Vector3f.UNIT_Z).mult(speed);
 	}
 
 }

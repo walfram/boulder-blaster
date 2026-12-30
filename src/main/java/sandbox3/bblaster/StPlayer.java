@@ -173,6 +173,10 @@ public final class StPlayer extends BaseAppState {
 		return ship.getLocalTranslation();
 	}
 
+	public Vector3f blastersPosition() {
+		return ship.getControl(CtShipBlasterProjectiles.class).center();
+	}
+
 	public Vector3f direction() {
 		return ship.getLocalRotation().mult(Vector3f.UNIT_Z);
 	}

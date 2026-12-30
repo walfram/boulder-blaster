@@ -37,6 +37,8 @@ To skip the dialog and show debug markers, axes and a grid:
 - Destroyed boulders split into two smaller ones, until they reach the smallest size.
 - Bigger boulders take more damage. Boulders also damage each other when they collide.
 - Missiles do much more damage than blasters, and home in on the current target.
+- With a target selected, an orange reticle shows where to aim the blasters to hit the moving boulder. It is hidden when
+  the boulder is out of blaster range.
 - The HUD shows your thrust and position, details of the target, and a 3D radar.
 
 ## Development

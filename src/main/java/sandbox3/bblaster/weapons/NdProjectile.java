@@ -42,7 +42,7 @@ public final class NdProjectile extends Node {
 		// move
 		addControl(new CtProjectileMove(Settings.projectileSpeed));
 		addControl(new CtDamagePayload(Settings.projectileDamage));
-		addControl(new CtProjectileTimeout(3f, onTimeout));
+		addControl(new CtProjectileTimeout(Settings.projectileLifetime, onTimeout));
 	}
 
 	@Override

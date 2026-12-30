@@ -1,5 +1,7 @@
 package sandbox3.bblaster;
 
+import java.util.Optional;
+
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -14,6 +16,7 @@ import com.jme3.scene.Spatial;
 
 import sandbox3.bblaster.boulders.CtBoulderHealth;
 import sandbox3.bblaster.boulders.CtBoulderMove;
+import sandbox3.bblaster.weapons.LeadShot;
 
 public final class StTargetting extends BaseAppState {
 
@@ -124,6 +127,16 @@ public final class StTargetting extends BaseAppState {
 			return currentTarget.getWorldTranslation().clone();
 
 		return Vector3f.NAN;
+	}
+
+	/** Returns the direction to fire the blasters in to hit the moving target, if there is one within reach. */
+	public Optional<Vector3f> leadDirection() {
+		return Optional.ofNullable(currentTarget).flatMap(
+				target -> new LeadShot(
+						target.getWorldTranslation().subtract(getState(StPlayer.class).blastersPosition()),
+						target.getControl(CtBoulderMove.class).velocity(),
+						Settings.projectileSpeed,
+						Settings.projectileLifetime).direction());
 	}
 
 	public Vector3f relativePosition() {
